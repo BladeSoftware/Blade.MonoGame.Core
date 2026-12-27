@@ -26,6 +26,11 @@ namespace Blade.MG.Input.Keyboards
 
                 return isUpper ? keyStr.ToUpper() : keyStr.ToLower();
             }
+            else if (key >= Keys.NumPad0 && key <= Keys.NumPad9)
+            {
+                // The same on every keyboard. With Num Lock off they're other keys, e.g. Home
+                return ((char)('0' + (key - Keys.NumPad0))).ToString();
+            }
             else if (TryMap(key, out Tuple<string, string> keyTuple))
             {
                 return shift ? keyTuple.Item2 : keyTuple.Item1;
